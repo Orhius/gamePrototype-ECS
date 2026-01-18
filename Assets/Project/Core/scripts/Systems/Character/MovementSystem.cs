@@ -19,7 +19,7 @@ namespace Core.Character
                 ref var transformComponent = ref movmentFilters.Get3(i);
 
                 Vector3 direction = directionComponent.direction;
-                float speed = movableComponent.speed;
+                float speed = movableComponent.moveSpeed.CurrentValue;
                 
                 var velocity = movableComponent.rigidbody.linearVelocity;
                 movableComponent.rigidbody.linearVelocity = new Vector3(direction.x * speed, velocity.y, direction.y * speed);

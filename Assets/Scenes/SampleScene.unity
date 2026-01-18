@@ -560,10 +560,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 421873484}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 60, y: -190}
-  m_SizeDelta: {x: 120, y: 120}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &113334818
 MonoBehaviour:
@@ -1166,7 +1166,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 4.08, y: -19}
-  m_SizeDelta: {x: -8.160019, y: 250}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &421873485
 MonoBehaviour:
@@ -1225,10 +1225,6 @@ GameObject:
   - component: {fileID: 601869543}
   - component: {fileID: 601869542}
   - component: {fileID: 601869541}
-  - component: {fileID: 601869551}
-  - component: {fileID: 601869550}
-  - component: {fileID: 601869549}
-  - component: {fileID: 601869548}
   - component: {fileID: 601869547}
   m_Layer: 0
   m_Name: Player
@@ -1399,7 +1395,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.Character.MovableProvider
   value:
-    speed: 6
     rigidbody: {fileID: 601869536}
 --- !u!114 &601869544
 MonoBehaviour:
@@ -1465,67 +1460,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 601869535}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0bc410305a9eba449cbef41621eb44c, type: 3}
+  m_Script: {fileID: 11500000, guid: 7be60609411f4b74fb85239d9e4f61dd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.CharismaSpecProvider
+  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.SpecificationsProvider
   value:
-    charisma: 1
---- !u!114 &601869548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 601869535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b441277a9d93b9f4dbc66c8d342bd52a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.StealthSpecProvider
-  value:
-    stealth: 2
---- !u!114 &601869549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 601869535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc1a6d5dcdcf75940a2170c905f901be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.HealthSpecProvider
-  value:
-    health: 2
---- !u!114 &601869550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 601869535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d8924d32f90dec47b76b31a96aa2a42, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.AgilitySpecProvider
-  value:
-    agility: 1
---- !u!114 &601869551
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 601869535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dda8f7a9d8e6a9428c264ab8f1e1cd2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Character.StrengthSpecProvider
-  value:
-    strenght: 4
+    strengthValue: 3
+    agilityValue: 4
+    healthValue: 7
+    stealthValue: 2
+    charismaValue: 1
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -2264,10 +2207,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 421873484}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 60, y: -60}
-  m_SizeDelta: {x: 120, y: 120}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1308261055
 MonoBehaviour:
@@ -3425,7 +3368,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2016656883
 RectTransform:
   m_ObjectHideFlags: 0

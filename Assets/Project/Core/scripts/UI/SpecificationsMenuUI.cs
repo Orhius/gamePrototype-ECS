@@ -9,7 +9,7 @@ public class SpecificationsMenuUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI stealthValue;
     [SerializeField] private TextMeshProUGUI charismaValue;
 
-    void Start()
+    void Awake()
     {
         InitText();
     }
@@ -20,14 +20,6 @@ public class SpecificationsMenuUI : MonoBehaviour
         healthValue.text = "0";
         stealthValue.text = "0";
         charismaValue.text = "0";
-    }
-    public void UpdateUI(int strength, int agility, int health, int stealth, int charisma)
-    {
-        SetStrength(strength);
-        SetAgility(agility);
-        SetHealth(health);
-        SetStealth(stealth);
-        SetCharisma(charisma);
     }
     public void SetStrength(int x) => strengthValue.text = $"{x}";
     public void SetAgility(int x) => agilityValue.text = $"{x}";

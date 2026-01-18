@@ -28,8 +28,8 @@ namespace Core
 
             systems.ConvertScene();
 
-            AddSystems();
             AddInjections();
+            AddSystems();
             AddOneFrames();
 
             systems.Init();
@@ -56,6 +56,7 @@ namespace Core
         private void AddSystems()
         {
             systems
+            .Add(new SpecificationsInitSystem())
             .Add(new SpecificationsSystem())
             .Add(new InventoryOpenerSystem())
             .Add(new PlayerInputSystem())
