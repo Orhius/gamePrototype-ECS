@@ -10,8 +10,17 @@ namespace Core
         private EcsWorld world;
         private EcsSystems systems;
 
+        // injections
+        [SerializeField] private ControllerUI ui;
+        private InputActions input;
+
         #region Basic
 
+        void Awake()
+        {
+            input = new();
+            input.Enable();
+        }
         private void Start()
         {
             world = new EcsWorld();
@@ -38,24 +47,32 @@ namespace Core
         
             world.Destroy();
             world = null;
+            
+            input.Disable();
         }
 
         #endregion
 
         private void AddSystems()
         {
-            systems.Add(new PlayerInputSystem())
+            systems
+            .Add(new SpecificationsSystem())
+            .Add(new InventoryOpenerSystem())
+            .Add(new PlayerInputSystem())
             .Add(new MovementSystem());
         }
 
         private void AddInjections()
         {
-        
+            systems
+            .Inject(input)
+            .Inject(ui);
         }
 
         private void AddOneFrames()
         {
-        
+            systems
+            .OneFrame<InventoryEvent>();
         }
     }
 }

@@ -3,17 +3,12 @@ using UnityEngine;
 
 namespace Core.Character
 {
-    sealed class PlayerInputSystem : IEcsInitSystem, IEcsRunSystem, IEcsDestroySystem
+    sealed class PlayerInputSystem : IEcsRunSystem
     {
         private readonly EcsFilter<PlayerTag, DirectionComponent> directionFilters = null;
 
-        private InputActions input = new();
+        private InputActions input = null;
         private Vector3 moveDirection;
-        
-        public void Init()
-        {
-            input.Enable();
-        }
         public void Run()
         {
             moveDirection = input.Player.Move.ReadValue<Vector2>();
@@ -25,10 +20,6 @@ namespace Core.Character
                 
                 direction = moveDirection;
             }
-        }
-        public void Destroy()
-        {
-            input.Disable();
         }
     }
 }
