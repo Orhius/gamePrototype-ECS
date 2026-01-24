@@ -1,6 +1,23 @@
+using System;
+using System.IO;
+using System.Timers;
 using UnityEngine;
 
-public class StaticData : MonoBehaviour
+namespace Core.Global
 {
-    
-}
+    public static class StaticData
+    {
+        public readonly static int strengthMaxLevel = 20;
+        public readonly static int agilityMaxLevel = 20;
+        public readonly static int healthMaxLevel = 20;
+        public readonly static int stealthMaxLevel = 20;
+        public readonly static int charismaMaxLevel = 20;
+
+        public readonly static int startSpeclevelCost = 100;
+        public readonly static int speclevelingDifficulty = 1;
+
+        //Saving Data
+        public readonly static string saveFolderPath = Path.Combine(Application.persistentDataPath, "Saves");
+        public readonly static TimeSpan savingTimeInterval = TimeSpan.FromMinutes(5);
+    }
+}           

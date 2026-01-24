@@ -12,7 +12,7 @@ namespace Core.Character
         public void Run()
         {
             moveDirection = input.Player.Move.ReadValue<Vector2>();
-            
+
             foreach (var i in directionFilters)
             {
                 ref var directionComponent = ref directionFilters.Get2(i);

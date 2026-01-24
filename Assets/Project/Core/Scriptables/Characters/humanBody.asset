@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3adc2d9231cfb7c4a8e38c9e6c583922, type: 3}
+  m_Name: humanBody
+  m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
+  head:
+    maxHealth: 30
+    partFlags: 56
+  body:
+    maxHealth: 100
+    partFlags: 48
+  leftArm:
+    maxHealth: 35
+    partFlags: 56
+  rightArm:
+    maxHealth: 35
+    partFlags: 56
+  leftLeg:
+    maxHealth: 45
+    partFlags: 56
+  rightLeg:
+    maxHealth: 45
+    partFlags: 56
+  heart:
+    maxHealth: 10
+    isPresent: 1
+    isFunctional: 1
+  leftLung:
+    maxHealth: 5
+    isPresent: 1
+    isFunctional: 1
+  rightLung:
+    maxHealth: 5
+    isPresent: 1
+    isFunctional: 1
+  stomach:
+    maxHealth: 15
+    isPresent: 1
+    isFunctional: 1
+  leftKidney:
+    maxHealth: 10
+    isPresent: 1
+    isFunctional: 1
+  rightKidney:
+    maxHealth: 10
+    isPresent: 1
+    isFunctional: 1

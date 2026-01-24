@@ -25,6 +25,16 @@ namespace Core.Character
             stats.health.Subscribe(x => ui.specificationsMenu.SetHealth(x));
             stats.stealth.Subscribe(x => ui.specificationsMenu.SetStealth(x));
             stats.charisma.Subscribe(x => ui.specificationsMenu.SetCharisma(x));
+
+            UpdateUI(stats);
+        }
+        private void UpdateUI(SpecificationsComponent stats)
+        {
+            ui.specificationsMenu.SetStrength(stats.strength.Value);
+            ui.specificationsMenu.SetAgility(stats.agility.Value);
+            ui.specificationsMenu.SetHealth(stats.health.Value);
+            ui.specificationsMenu.SetStealth(stats.stealth.Value);
+            ui.specificationsMenu.SetCharisma(stats.charisma.Value);
         }
     }
 }

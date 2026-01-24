@@ -1,4 +1,4 @@
-using Core.GlobalValues;
+using Core.Global;
 using Voody.UniLeo;
 
 namespace Core.Character

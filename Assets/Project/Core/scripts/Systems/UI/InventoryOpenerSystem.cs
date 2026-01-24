@@ -1,7 +1,5 @@
 using Core.Character;
 using Leopotam.Ecs;
-using UnityEngine;
-using UnityEngine.PlayerLoop;
 
 public class InventoryOpenerSystem : IEcsRunSystem
 {

@@ -1,7 +1,6 @@
-using Core.Character;
+using Core.Global;
 using Leopotam.Ecs;
 using UnityEngine;
-using Core.GlobalValues;
 
 namespace Core.Character
 {
@@ -21,8 +20,11 @@ namespace Core.Character
                 Vector3 direction = directionComponent.direction;
                 float speed = movableComponent.moveSpeed.CurrentValue;
                 
-                var velocity = movableComponent.rigidbody.linearVelocity;
-                movableComponent.rigidbody.linearVelocity = new Vector3(direction.x * speed, velocity.y, direction.y * speed);
+                if(movableComponent.rigidbody != null)
+                {
+                    var velocity = movableComponent.rigidbody.linearVelocity;
+                    movableComponent.rigidbody.linearVelocity = new Vector3(direction.x * speed, velocity.y, direction.y * speed);
+                }
             }
         }
     }

@@ -3,7 +3,7 @@ using Leopotam.Ecs;
 using UnityEngine;
 using Voody.UniLeo;
 
-namespace Core
+namespace Core.Global
 {
     public class EntryPoint : MonoBehaviour
     {
@@ -12,6 +12,7 @@ namespace Core
 
         // injections
         [SerializeField] private ControllerUI ui;
+
         private InputActions input;
 
         #region Basic
@@ -42,25 +43,37 @@ namespace Core
 
         private void OnDestroy()
         {
+            input.Disable();
+
             systems.Destroy();
             systems = null;
         
             world.Destroy();
             world = null;
-            
-            input.Disable();
         }
 
         #endregion
 
         private void AddSystems()
         {
+            systems.Add(new SaveLoadDataSystem());
+
             systems
             .Add(new SpecificationsInitSystem())
             .Add(new SpecificationsSystem())
+            .Add(new SpecificationsLevelUpSystem());
+
+            systems
             .Add(new InventoryOpenerSystem())
             .Add(new PlayerInputSystem())
             .Add(new MovementSystem());
+
+            systems
+            .Add(new HumanBodyInitSystem())
+            .Add(new HumanBodyUISystem());
+
+            systems
+                .Add(new AgilityMovingLevelingSystem());
         }
 
         private void AddInjections()
@@ -73,7 +86,10 @@ namespace Core
         private void AddOneFrames()
         {
             systems
-            .OneFrame<InventoryEvent>();
+            .OneFrame<InventoryEvent>()
+            .OneFrame<HumanBodyCreatedEvent>()
+            .OneFrame<SaveRequestEvent>()
+            .OneFrame<LoadRequestEvent>();
         }
     }
 }
