@@ -7,6 +7,7 @@ namespace Core.Global
 {
     public static class StaticData
     {
+        //specs
         public readonly static int strengthMaxLevel = 20;
         public readonly static int agilityMaxLevel = 20;
         public readonly static int healthMaxLevel = 20;
@@ -15,6 +16,9 @@ namespace Core.Global
 
         public readonly static int startSpeclevelCost = 100;
         public readonly static int speclevelingDifficulty = 1;
+
+        //bleeding
+        public readonly static int bleedingDamage = 1;
 
         //Saving Data
         public readonly static string saveFolderPath = Path.Combine(Application.persistentDataPath, "Saves");

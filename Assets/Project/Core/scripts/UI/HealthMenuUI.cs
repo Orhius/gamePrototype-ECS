@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 public class HealthMenuUI : MonoBehaviour
 {
-    [SerializeField] private Slider healthSlider;
+    [SerializeField] private TextMeshProUGUI maxhealthText;
+    [SerializeField] private TextMeshProUGUI healthText;
 
     [Header("Images")]
 
@@ -39,6 +40,7 @@ public class HealthMenuUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI leftKidneyText;
     [SerializeField] private TextMeshProUGUI rightKidneyText;
 
+    #region bodyParts
     public void SetHeadHealth(float health, float maxHealth)
     {
         headText.text = $"Head: {health}/{maxHealth}";
@@ -81,8 +83,9 @@ public class HealthMenuUI : MonoBehaviour
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         rightLegImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
+    #endregion
 
-    // organs
+    #region organs
     public void SetHeartHealth(float health, float maxHealth)
     {
         heartText.text = $"Heart: {health}/{maxHealth}";
@@ -124,5 +127,15 @@ public class HealthMenuUI : MonoBehaviour
 
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         leftLungImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
+    }
+    #endregion
+
+    public void SetMaxHealth(float maxHealth)
+    {
+        maxhealthText.text = $"/{maxHealth}";
+    }
+    public void SetHealth(float Health)
+    {
+        healthText.text = $"{Health}";
     }
 }

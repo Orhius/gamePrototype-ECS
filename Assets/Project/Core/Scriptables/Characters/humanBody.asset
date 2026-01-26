@@ -13,23 +13,47 @@ MonoBehaviour:
   m_Name: humanBody
   m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
   head:
-    maxHealth: 30
-    partFlags: 56
+    maxHealth:
+      value: 255
+    canBeDetached: 1
+    isPresent: 0
+    isFunctional: 0
+    partType: 1
   body:
-    maxHealth: 100
-    partFlags: 48
+    maxHealth:
+      value: 30
+    canBeDetached: 0
+    isPresent: 0
+    isFunctional: 0
+    partType: 0
   leftArm:
-    maxHealth: 35
-    partFlags: 56
+    maxHealth:
+      value: 30
+    canBeDetached: 0
+    isPresent: 0
+    isFunctional: 0
+    partType: 0
   rightArm:
-    maxHealth: 35
-    partFlags: 56
+    maxHealth:
+      value: 30
+    canBeDetached: 0
+    isPresent: 0
+    isFunctional: 0
+    partType: 0
   leftLeg:
-    maxHealth: 45
-    partFlags: 56
+    maxHealth:
+      value: 30
+    canBeDetached: 0
+    isPresent: 0
+    isFunctional: 0
+    partType: 0
   rightLeg:
-    maxHealth: 45
-    partFlags: 56
+    maxHealth:
+      value: 30
+    canBeDetached: 0
+    isPresent: 0
+    isFunctional: 0
+    partType: 0
   heart:
     maxHealth: 10
     isPresent: 1

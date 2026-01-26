@@ -6,8 +6,6 @@ namespace Core.Character
 {
     public class MovementSystem : IEcsRunSystem
     {
-        private readonly EcsWorld _world =  null;
-        
         private readonly EcsFilter<MovableComponent, DirectionComponent, TransformComponent> movmentFilters = null;
         public void Run()
         {

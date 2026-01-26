@@ -70,7 +70,10 @@ namespace Core.Global
 
             systems
             .Add(new HumanBodyInitSystem())
-            .Add(new HumanBodyUISystem());
+            .Add(new HumanBodyStateSystem())
+            .Add(new HumanBodyUISystem())
+            .Add(new HumanBodyBleedingSystem())
+            .Add(new BleedingDelaySystem());
 
             systems
                 .Add(new AgilityMovingLevelingSystem());
@@ -89,7 +92,8 @@ namespace Core.Global
             .OneFrame<InventoryEvent>()
             .OneFrame<HumanBodyCreatedEvent>()
             .OneFrame<SaveRequestEvent>()
-            .OneFrame<LoadRequestEvent>();
+            .OneFrame<LoadRequestEvent>()
+            .OneFrame<EntityDeathEvent>();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using R3;
 using System;
+using System.Collections.Generic;
 
 namespace Core.Character 
 {
@@ -7,13 +8,18 @@ namespace Core.Character
     public struct HumanBodyComponent
     {
         public string id;
+        public ReactiveProperty<int> maxHealth;
+        public ReactiveProperty<int> currentHealth;
 
-        public ReactiveProperty<BodyPartComponent> head;
-        public ReactiveProperty<BodyPartComponent> body;
-        public ReactiveProperty<BodyPartComponent> leftArm;
-        public ReactiveProperty<BodyPartComponent> rightArm;
-        public ReactiveProperty<BodyPartComponent> leftLeg;
-        public ReactiveProperty<BodyPartComponent> rightLeg;
+        public List<BodyPartComponent> bodyParts;
+        public List<OrganComponent> bodyOrgans;
+
+        public BodyPartComponent head;
+        public BodyPartComponent body;
+        public BodyPartComponent leftArm;
+        public BodyPartComponent rightArm;
+        public BodyPartComponent leftLeg;
+        public BodyPartComponent rightLeg;
 
         public ReactiveProperty<OrganComponent> heart;
         public ReactiveProperty<OrganComponent> leftLung;
