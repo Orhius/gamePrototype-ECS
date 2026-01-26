@@ -1,13 +1,24 @@
-﻿using System;
+﻿using R3;
+using System;
 
 namespace Core.Character
 {
-    [Serializable]
-    public class OrganComponent
+    public struct OrganComponent
     {
-        public byte maxHealth;
-        [NonSerialized] public byte health;
-        public bool isPresent;
-        public bool isFunctional;
+        public ReactiveProperty<byte> maxHealth;
+        public ReactiveProperty<byte> health;
+        public ReactiveProperty<bool> isFunctional;
+        public OrganType organType;
+    }
+
+    public enum OrganType
+    {
+        None,
+        Heart,
+        Stomach,
+        RightLung,
+        LeftLung,
+        RightKidney,
+        LeftKidney,
     }
 }

@@ -1,6 +1,8 @@
 ﻿using Core.Character.Statuses;
 using Leopotam.Ecs;
 using R3;
+using UnityEditor.Experimental.GraphView;
+using static UnityEngine.Rendering.DebugUI;
 
 namespace Core.Character
 {
@@ -20,61 +22,41 @@ namespace Core.Character
         }
         private void SetupSubscriptionBase(HumanBodyComponent body, EcsEntity entity)
         {
-            body.head.health.Subscribe(x =>
+            foreach(var part in body.bodyParts)
             {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.body.health.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.leftArm.health.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.rightArm.health.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.leftLeg.health.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.rightLeg.health.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
+                part.health.Subscribe(x =>
+                {
+                    if(part.health.Value <= 0)
+                    {
+                        part.isFunctional.Value = false;
+                        part.health.Value = 0;
+                    }
+                    else
+                    {
+                        part.isFunctional.Value = true;
+                    }
+                    body.currentHealth.Value = RecalculateHealth(body);
+                });
+            }
 
             //organs
-            body.heart.Subscribe(x =>
+            foreach (var organ in body.bodyOrgans)
             {
-                CheckLiveState(body, entity);
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.stomach.Subscribe(x =>
-            {
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.leftKidney.Subscribe(x =>
-            {
-                CheckLiveState(body, entity);
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.rightKidney.Subscribe(x =>
-            {
-                CheckLiveState(body, entity);
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.leftLung.Subscribe(x =>
-            {
-                CheckLiveState(body, entity);
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
-            body.rightLung.Subscribe(x =>
-            {
-                CheckLiveState(body, entity);
-                body.currentHealth.Value = RecalculateHealth(body);
-            });
+                organ.health.Subscribe(x =>
+                {
+                    if (organ.health.Value <= 0)
+                    {
+                        organ.isFunctional.Value = false;
+                        organ.health.Value = 0;
+                        CheckLiveState(body, entity);
+                    }
+                    else
+                    {
+                        organ.isFunctional.Value = true;
+                    }
+                    body.currentHealth.Value = RecalculateHealth(body);
+                });
+            }
 
             body.currentHealth.Subscribe(health =>
             {
@@ -86,45 +68,42 @@ namespace Core.Character
         }
         private void SetupSubscriptionBleeding(HumanBodyComponent body, EcsEntity entity)
         {
-            body.head.isBleeding.Subscribe(x =>
+            foreach (var part in body.bodyParts)
             {
-                entity.Get<BleedingStatusTag>();
-            });
-            body.body.isBleeding.Subscribe(x =>
-            {
-                entity.Get<BleedingStatusTag>();
-            });
-            body.leftArm.isBleeding.Subscribe(x =>
-            {
-                entity.Get<BleedingStatusTag>();
-            });
-            body.rightArm.isBleeding.Subscribe(x =>
-            {
-                entity.Get<BleedingStatusTag>();
-            });
-            body.leftLeg.isBleeding.Subscribe(x =>
-            {
-                entity.Get<BleedingStatusTag>();
-            });
-            body.rightLeg.isBleeding.Subscribe(x =>
-            {
-                entity.Get<BleedingStatusTag>();
-            });
+                part.isBleeding.Subscribe(x =>
+                {
+                    entity.Get<BleedingStatusComponent>();
+                });
+            }
         }
         private int RecalculateHealth(HumanBodyComponent body)
         {
-            return body.head.health.Value + body.body.health.Value + body.leftArm.health.Value + body.rightArm.health.Value + body.leftLeg.health.Value + body.rightLeg.health.Value
-                    + body.heart.Value.health + body.leftLung.Value.health + body.rightLung.Value.health + body.stomach.Value.health + body.leftKidney.Value.health + body.rightKidney.Value.health;
+            int health = 0;
+            foreach (var part in body.bodyParts)
+            {
+                health += part.health.Value;
+            }
+            foreach (var organ in body.bodyOrgans)
+            {
+                health += organ.health.Value;
+            }
+            return health;
         }
 
         private bool CheckVitalOrgans(HumanBodyComponent body)
         {
-            bool hasHeart = body.heart.Value.isPresent && body.heart.Value.isFunctional;
-            bool hasOneLung = (body.leftLung.Value.isPresent && body.leftLung.Value.isFunctional) || (body.rightLung.Value.isPresent && body.rightLung.Value.isFunctional);
-            bool hasOneKidney = (body.leftKidney.Value.isPresent && body.leftKidney.Value.isFunctional) || (body.rightKidney.Value.isPresent && body.rightKidney.Value.isFunctional);
-            bool hasHead = body.head.isPresent && body.head.health.Value > 0;
+            bool hasHeart = false;
+            bool hasOneLung = false;
+            bool hasOneKidney = false;
+            foreach (var organ in body.bodyOrgans)
+            {
+                if (!hasHeart) if (organ.organType == OrganType.Heart && organ.isFunctional.Value) hasHeart = true;
+                if(!hasOneLung) if((organ.organType == OrganType.LeftLung || organ.organType == OrganType.RightLung) && organ.isFunctional.Value) hasHeart = true;
+                if (!hasOneKidney) if ((organ.organType == OrganType.LeftKidney || organ.organType == OrganType.RightKidney) && organ.isFunctional.Value) hasHeart = true;
+            }
+            //bool hasHead = body.head.isPresent && body.head.health.Value > 0;
 
-            return hasHeart && hasOneLung && hasHead;
+            return hasHeart && hasOneLung && hasOneKidney;
         }
         private void CheckLiveState(HumanBodyComponent body, EcsEntity entity)
         {

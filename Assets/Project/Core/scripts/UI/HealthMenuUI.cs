@@ -41,10 +41,40 @@ public class HealthMenuUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI rightKidneyText;
 
     #region bodyParts
+    public void SetBodyPartHealth(float health, float maxHealth, BodyPartType type)
+    {
+        switch (type)
+        {
+            case BodyPartType.Head:
+                SetHeadHealth(health, maxHealth);
+                break;
+            case BodyPartType.Body:
+                SetBodyHealth(health, maxHealth);
+                break;
+            case BodyPartType.RightArm:
+                SetRightArmHealth(health, maxHealth);
+                break;
+            case BodyPartType.LeftArm:
+                SetLeftArmHealth(health, maxHealth);
+                break;
+            case BodyPartType.RightLeg:
+                SetRightLegHealth(health, maxHealth);
+                break;
+            case BodyPartType.LeftLeg:
+                SetLeftLegHealth(health, maxHealth);
+                break;
+        }
+    }
+
     public void SetHeadHealth(float health, float maxHealth)
     {
         headText.text = $"Head: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            headImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         headImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
@@ -52,6 +82,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         bodyText.text = $"Body: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            bodyImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         bodyImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
@@ -59,6 +94,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         leftArmText.text = $"Left Arm: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            leftArmImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         leftArmImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
@@ -66,6 +106,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         rightArmText.text = $"Right Arm: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            rightArmImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         rightArmImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
@@ -73,6 +118,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         leftLegText.text = $"Left Leg: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            leftLegImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         leftLegImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
@@ -80,16 +130,51 @@ public class HealthMenuUI : MonoBehaviour
     {
         rightLegText.text = $"Right Leg: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            rightLegImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         rightLegImage.color = Color.Lerp(Color.red, Color.lightGray, healthCriticality);
     }
     #endregion
 
     #region organs
+
+    public void SetOrganHealth(float health, float maxHealth, OrganType type)
+    {
+        switch (type)
+        {
+            case OrganType.Heart:
+                SetHeartHealth(health, maxHealth);
+                break;
+            case OrganType.Stomach:
+                SetStomachHealth(health, maxHealth);
+                break;
+            case OrganType.RightLung:
+                SetRightLungHealth(health, maxHealth);
+                break;
+            case OrganType.LeftLung:
+                SetLeftLungHealth(health, maxHealth);
+                break;
+            case OrganType.RightKidney:
+                SetRightKidneyHealth(health, maxHealth);
+                break;
+            case OrganType.LeftKidney:
+                SetLeftKidneyHealth(health, maxHealth);
+                break;
+        }
+    }
     public void SetHeartHealth(float health, float maxHealth)
     {
         heartText.text = $"Heart: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            heartImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         heartImage.color = Color.Lerp(Color.red, Color.gray, healthCriticality);
     }
@@ -97,6 +182,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         stomachText.text = $"Stomach: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            stomachImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         stomachImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
     }
@@ -104,6 +194,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         leftKidneyText.text = $"Left Kidnay: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            leftKidneyImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         leftKidneyImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
     }
@@ -111,6 +206,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         rightKidneyText.text = $"Right Kidnay: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            rightKidneyImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         rightKidneyImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
     }
@@ -118,6 +218,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         rightLungText.text = $"Right Lung: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            rightLungImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         rightLungImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
     }
@@ -125,6 +230,11 @@ public class HealthMenuUI : MonoBehaviour
     {
         leftLungText.text = $"Left Lung: {health}/{maxHealth}";
 
+        if (health == 0)
+        {
+            leftLungImage.color = Color.black;
+            return;
+        }
         float healthCriticality = Mathf.Clamp01(health / maxHealth);
         leftLungImage.color = Color.Lerp(Color.red, Color.white, healthCriticality);
     }

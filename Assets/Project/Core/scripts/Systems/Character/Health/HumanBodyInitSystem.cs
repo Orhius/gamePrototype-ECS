@@ -5,51 +5,137 @@ namespace Core.Character
 {
     internal class HumanBodyInitSystem : IEcsRunSystem
     {
-        private EcsFilter<HumanBodyInitComponent> filter;
+        private readonly EcsFilter<HumanBodyInitComponent> filter;
         public void Run()
         {
             foreach (var i in filter)
             {
                 ref var entity = ref filter.GetEntity(i);
-                ref var bodyInit = ref filter.Get1(i);
+                var bodyInit = filter.Get1(i).humanBody;
 
                 ref var body = ref entity.Get<HumanBodyComponent>();
 
-                body.head = bodyInit.humanBody.head;
-                body.body = bodyInit.humanBody.body;
-                body.leftArm = bodyInit.humanBody.leftArm;
-                body.rightArm = bodyInit.humanBody.rightArm;
-                body.leftLeg = bodyInit.humanBody.leftLeg;
-                body.rightLeg = bodyInit.humanBody.rightLeg;
+                body.maxHealth = new ReactiveProperty<int>();
+                body.currentHealth = new ReactiveProperty<int>();
 
-                body.heart = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.heart);
-                body.leftLung = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.leftLung);
-                body.rightLung  = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.rightLung);
-                body.stomach = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.stomach);
-                body.leftKidney  = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.leftKidney);
-                body.rightKidney = new ReactiveProperty<OrganComponent>(bodyInit.humanBody.rightKidney);
+                body.bodyParts = new()
+                {
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.head.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.head.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.head.isBleeding),
+                        canBeDetached = bodyInit.head.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.head.isFunctional),
+                        partType = bodyInit.head.partType
+                    },
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.body.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.body.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.body.isBleeding),
+                        canBeDetached = bodyInit.body.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.body.isFunctional),
+                        partType = bodyInit.body.partType
+                    },
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.leftArm.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.leftArm.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.leftArm.isBleeding),
+                        canBeDetached = bodyInit.leftArm.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.leftArm.isFunctional),
+                        partType = bodyInit.leftArm.partType
+                    },
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.rightArm.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.rightArm.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.rightArm.isBleeding),
+                        canBeDetached = bodyInit.rightArm.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.rightArm.isFunctional),
+                        partType = bodyInit.rightArm.partType
+                    },
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.leftLeg.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.leftLeg.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.leftLeg.isBleeding),
+                        canBeDetached = bodyInit.leftLeg.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.leftLeg.isFunctional),
+                        partType = bodyInit.leftLeg.partType
+                    },
+                    new BodyPartComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.rightLeg.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.rightLeg.health),
+                        isBleeding = new ReactiveProperty<bool>(bodyInit.rightLeg.isBleeding),
+                        canBeDetached = bodyInit.rightLeg.canBeDetached,
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.rightLeg.isFunctional),
+                        partType = bodyInit.rightLeg.partType
+                    }
+                };
 
-                body.head.health.Value = body.head.maxHealth.Value;
-                body.body.health.Value = body.body.maxHealth.Value;
-                body.leftArm.health.Value = body.leftArm.maxHealth.Value;
-                body.rightArm.health.Value = body.rightArm.maxHealth.Value;
-                body.leftLeg.health.Value = body.leftLeg.maxHealth.Value;
-                body.rightLeg.health.Value = body.rightLeg.maxHealth.Value;
+                body.bodyOrgans = new()
+                {
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.heart.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.heart.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.heart.isFunctional),
+                        organType = bodyInit.heart.organType
+                    },
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.leftLung.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.leftLung.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.leftLung.isFunctional),
+                        organType = bodyInit.leftLung.organType
+                    },
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.rightLung.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.rightLung.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.rightLung.isFunctional),
+                        organType = bodyInit.rightLung.organType
+                    },
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.stomach.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.stomach.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.stomach.isFunctional),
+                        organType = bodyInit.stomach.organType
+                    },
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.leftKidney.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.leftKidney.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.leftKidney.isFunctional),
+                        organType = bodyInit.leftKidney.organType
+                    },
+                    new OrganComponent
+                    {
+                        maxHealth = new ReactiveProperty<byte>(bodyInit.rightKidney.maxHealth),
+                        health = new ReactiveProperty<byte>(bodyInit.rightKidney.health),
+                        isFunctional = new ReactiveProperty<bool>(bodyInit.rightKidney.isFunctional),
+                        organType = bodyInit.rightKidney.organType
+                    }
+                };
 
-                body.heart.Value.health = body.heart.Value.maxHealth;
-                body.leftLung.Value.health = body.leftLung.Value.maxHealth;
-                body.rightLung.Value.health = body.rightLung.Value.maxHealth;
-                body.stomach.Value.health = body.stomach.Value.maxHealth;
-                body.leftKidney.Value.health = body.leftKidney.Value.maxHealth;
-                body.rightKidney.Value.health = body.rightKidney.Value.maxHealth;
+                foreach (var organ in body.bodyOrgans)
+                {
+                    organ.health.Value = organ.maxHealth.Value;
 
-                body.maxHealth = new ReactiveProperty<int>(
-                    body.head.maxHealth.Value + body.body.maxHealth.Value + body.leftArm.maxHealth.Value + body.rightArm.maxHealth.Value + body.leftLeg.maxHealth.Value + body.rightLeg.maxHealth.Value
-                    + body.heart.Value.maxHealth + body.leftLung.Value.maxHealth + body.rightLung.Value.maxHealth + body.stomach.Value.maxHealth + body.leftKidney.Value.maxHealth + body.rightKidney.Value.maxHealth);
+                    body.maxHealth.Value += organ.maxHealth.Value;
+                    body.currentHealth.Value += organ.health.Value;
+                }
+                foreach (var part in body.bodyParts)
+                {
+                    part.health.Value = part.maxHealth.Value;
 
-                body.currentHealth = new ReactiveProperty<int>(
-                    body.head.health.Value + body.body.health.Value + body.leftArm.health.Value + body.rightArm.health.Value + body.leftLeg.health.Value + body.rightLeg.health.Value
-                    + body.heart.Value.health + body.leftLung.Value.health + body.rightLung.Value.health + body.stomach.Value.health + body.leftKidney.Value.health + body.rightKidney.Value.health);
+                    body.maxHealth.Value += part.maxHealth.Value;
+                    body.currentHealth.Value += part.health.Value;
+                }
 
                 entity.Del<HumanBodyInitComponent>();
                 entity.Get<HumanBodyCreatedEvent>();

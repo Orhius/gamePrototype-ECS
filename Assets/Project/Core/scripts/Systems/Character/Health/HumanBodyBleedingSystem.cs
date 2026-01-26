@@ -2,12 +2,13 @@
 using Core.Debugg;
 using Core.Global;
 using Leopotam.Ecs;
+using System.Linq;
 
 namespace Core.Character
 {
     internal class HumanBodyBleedingSystem : IEcsRunSystem
     {
-        private EcsFilter<HumanBodyComponent, BleedingStatusTag>.Exclude<BleedingDelayComponent> filter;
+        private readonly EcsFilter<HumanBodyComponent, BleedingStatusComponent>.Exclude<BleedingDelayComponent> filter;
         public void Run()
         {
             foreach (var i in filter)
@@ -21,14 +22,32 @@ namespace Core.Character
 
         public void ContinueBleeding(HumanBodyComponent body, EcsEntity entity)
         {
-            entity.Get<BleedingDelayComponent>().timer = 1;
-            if(body.head.health.Value <= 0)
+            foreach(var part in body.bodyParts)
             {
-                body.head.health.Value = 0;
-                return;
+                if (part.isBleeding.Value)
+                {
+                    if (part.health.Value <= 0)
+                    {
+                        part.isFunctional.Value = false;
+                        var parts = body.bodyParts.Where(x => x.isFunctional.Value == true).ToList();
+                        var organs = body.bodyOrgans.Where(x => x.isFunctional.Value == true).ToList();
+                        foreach (var item in parts)
+                        {
+                            item.health.Value -= (byte)StaticData.bleedingDamage;
+                        }
+                        foreach (var item in organs)
+                        {
+                            item.health.Value -= (byte)StaticData.bleedingDamage;
+                        }
+                    }
+                    else
+                    {
+                        part.health.Value -= (byte)StaticData.bleedingDamage;
+                        ConsoleDebugger.Print($"{part.health.Value} {part.partType}");
+                    }
+                }
             }
-            body.head.health.Value -= (byte)StaticData.bleedingDamage;
-            ConsoleDebugger.Print(body.head.health.Value);
+            entity.Get<BleedingDelayComponent>().timer = 2;
         }
     }
 }

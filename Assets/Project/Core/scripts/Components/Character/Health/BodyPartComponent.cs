@@ -3,16 +3,14 @@ using System;
 
 namespace Core.Character
 {
-    [Serializable]
-    public class BodyPartComponent
+    public struct BodyPartComponent
     {
-        public SerializableReactiveProperty<byte> maxHealth = new();
-        public ReactiveProperty<byte> health = new();
-        public bool canBeDetached;
+        public ReactiveProperty<byte> maxHealth;
+        public ReactiveProperty<byte> health;
 
-        public ReactiveProperty<bool> isBleeding = new();
-        public bool isPresent;
-        public bool isFunctional;
+        public ReactiveProperty<bool> isBleeding;
+        public bool canBeDetached;
+        public ReactiveProperty<bool> isFunctional;
         public BodyPartType partType;
     }
 
@@ -21,7 +19,9 @@ namespace Core.Character
         None,
         Head,
         Body,
-        Arm,
-        Leg
+        RightArm,
+        LeftArm,
+        RightLeg,
+        LeftLeg
     }
 }

@@ -13,68 +13,50 @@ MonoBehaviour:
   m_Name: humanBody
   m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
   head:
-    maxHealth:
-      value: 255
+    maxHealth: 4
+    isBleeding: 0
     canBeDetached: 1
-    isPresent: 0
-    isFunctional: 0
     partType: 1
   body:
-    maxHealth:
-      value: 30
+    maxHealth: 12
+    isBleeding: 0
     canBeDetached: 0
-    isPresent: 0
-    isFunctional: 0
-    partType: 0
+    partType: 2
   leftArm:
-    maxHealth:
-      value: 30
-    canBeDetached: 0
-    isPresent: 0
-    isFunctional: 0
-    partType: 0
+    maxHealth: 12
+    isBleeding: 0
+    canBeDetached: 1
+    partType: 4
   rightArm:
-    maxHealth:
-      value: 30
-    canBeDetached: 0
-    isPresent: 0
-    isFunctional: 0
-    partType: 0
+    maxHealth: 12
+    isBleeding: 1
+    canBeDetached: 1
+    partType: 3
   leftLeg:
-    maxHealth:
-      value: 30
-    canBeDetached: 0
-    isPresent: 0
-    isFunctional: 0
-    partType: 0
+    maxHealth: 12
+    isBleeding: 0
+    canBeDetached: 1
+    partType: 6
   rightLeg:
-    maxHealth:
-      value: 30
-    canBeDetached: 0
-    isPresent: 0
-    isFunctional: 0
-    partType: 0
+    maxHealth: 12
+    isBleeding: 0
+    canBeDetached: 1
+    partType: 5
   heart:
-    maxHealth: 10
-    isPresent: 1
-    isFunctional: 1
+    maxHealth: 5
+    organType: 1
   leftLung:
     maxHealth: 5
-    isPresent: 1
-    isFunctional: 1
+    organType: 4
   rightLung:
     maxHealth: 5
-    isPresent: 1
-    isFunctional: 1
+    organType: 3
   stomach:
-    maxHealth: 15
-    isPresent: 1
-    isFunctional: 1
+    maxHealth: 5
+    organType: 2
   leftKidney:
-    maxHealth: 10
-    isPresent: 1
-    isFunctional: 1
+    maxHealth: 5
+    organType: 6
   rightKidney:
-    maxHealth: 10
-    isPresent: 1
-    isFunctional: 1
+    maxHealth: 5
+    organType: 5
