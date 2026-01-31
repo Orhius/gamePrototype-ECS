@@ -9,13 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3adc2d9231cfb7c4a8e38c9e6c583922, type: 3}
+  m_Script: {fileID: 11500000, guid: d2e0fff6166f4d14ab6981738c82c8a4, type: 3}
   m_Name: humanBody
   m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
   head:
-    maxHealth: 4
+    maxHealth: 12
     isBleeding: 0
-    canBeDetached: 1
+    canBeDetached: 0
     partType: 1
   body:
     maxHealth: 12
@@ -24,39 +24,39 @@ MonoBehaviour:
     partType: 2
   leftArm:
     maxHealth: 12
-    isBleeding: 0
-    canBeDetached: 1
+    isBleeding: 1
+    canBeDetached: 0
     partType: 4
   rightArm:
     maxHealth: 12
-    isBleeding: 1
-    canBeDetached: 1
+    isBleeding: 0
+    canBeDetached: 0
     partType: 3
   leftLeg:
     maxHealth: 12
     isBleeding: 0
-    canBeDetached: 1
+    canBeDetached: 0
     partType: 6
   rightLeg:
     maxHealth: 12
     isBleeding: 0
-    canBeDetached: 1
+    canBeDetached: 0
     partType: 5
   heart:
-    maxHealth: 5
+    maxHealth: 12
     organType: 1
   leftLung:
-    maxHealth: 5
+    maxHealth: 12
     organType: 4
   rightLung:
-    maxHealth: 5
+    maxHealth: 12
     organType: 3
   stomach:
-    maxHealth: 5
+    maxHealth: 12
     organType: 2
   leftKidney:
-    maxHealth: 5
+    maxHealth: 12
     organType: 6
   rightKidney:
-    maxHealth: 5
+    maxHealth: 12
     organType: 5

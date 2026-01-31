@@ -653,6 +653,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3012877195527493818, guid: c6b783be182694541949d5f8cb67d6d0, type: 3}
+      propertyPath: value.humanBody
+      value: 
+      objectReference: {fileID: 11400000, guid: 7777c2f7bbf7b7844b250986ca8b36cd, type: 2}
     - target: {fileID: 3163986556664984868, guid: c6b783be182694541949d5f8cb67d6d0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

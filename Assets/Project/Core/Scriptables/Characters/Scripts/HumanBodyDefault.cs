@@ -4,17 +4,17 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "humanBody", menuName = "bodies")]
 public class HumanBodyDefault : ScriptableObject
 {
-    public BodyPartScriptable head;
-    public BodyPartScriptable body;
-    public BodyPartScriptable leftArm;
-    public BodyPartScriptable rightArm;
-    public BodyPartScriptable leftLeg;
-    public BodyPartScriptable rightLeg;
+    public BodyPartComponent head;
+    public BodyPartComponent body;
+    public BodyPartComponent leftArm;
+    public BodyPartComponent rightArm;
+    public BodyPartComponent leftLeg;
+    public BodyPartComponent rightLeg;
 
-    public OrganScriptable heart;
-    public OrganScriptable leftLung;
-    public OrganScriptable rightLung;
-    public OrganScriptable stomach;
-    public OrganScriptable leftKidney;
-    public OrganScriptable rightKidney;
+    public OrganComponent heart;
+    public OrganComponent leftLung;
+    public OrganComponent rightLung;
+    public OrganComponent stomach;
+    public OrganComponent leftKidney;
+    public OrganComponent rightKidney;
 }

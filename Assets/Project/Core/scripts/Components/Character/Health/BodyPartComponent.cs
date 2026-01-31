@@ -1,20 +1,21 @@
-﻿using R3;
-using System;
+﻿using System;
 
 namespace Core.Character
 {
-    public struct BodyPartComponent
+    [Serializable]
+    public class BodyPartComponent
     {
-        public ReactiveProperty<byte> maxHealth;
-        public ReactiveProperty<byte> health;
+        public byte maxHealth;
+        [NonSerialized] public byte health;
 
-        public ReactiveProperty<bool> isBleeding;
+        public bool isBleeding;
+        [NonSerialized] public bool isFunctional = true;
+
         public bool canBeDetached;
-        public ReactiveProperty<bool> isFunctional;
         public BodyPartType partType;
     }
 
-    public enum BodyPartType
+    public enum BodyPartType : byte
     {
         None,
         Head,

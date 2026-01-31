@@ -24,29 +24,30 @@ namespace Core.Character
         {
             foreach(var part in body.bodyParts)
             {
-                if (part.isBleeding.Value)
+                if (part.isBleeding)
                 {
-                    if (part.health.Value <= 0)
+                    if (part.health <= 0)
                     {
-                        part.isFunctional.Value = false;
-                        var parts = body.bodyParts.Where(x => x.isFunctional.Value == true).ToList();
-                        var organs = body.bodyOrgans.Where(x => x.isFunctional.Value == true).ToList();
+                        part.isFunctional = false;
+                        var parts = body.bodyParts.Where(x => x.isFunctional == true).ToList();
+                        var organs = body.bodyOrgans.Where(x => x.isFunctional == true).ToList();
                         foreach (var item in parts)
                         {
-                            item.health.Value -= (byte)StaticData.bleedingDamage;
+                            item.health -= (byte)StaticData.bleedingDamage;
                         }
                         foreach (var item in organs)
                         {
-                            item.health.Value -= (byte)StaticData.bleedingDamage;
+                            item.health -= (byte)StaticData.bleedingDamage;
                         }
                     }
                     else
                     {
-                        part.health.Value -= (byte)StaticData.bleedingDamage;
-                        ConsoleDebugger.Print($"{part.health.Value} {part.partType}");
+                        part.health -= (byte)StaticData.bleedingDamage;
+                        ConsoleDebugger.Print($"{part.health} {part.partType}");
                     }
                 }
             }
+            entity.Get<HealthChangedEvent>();
             entity.Get<BleedingDelayComponent>().timer = 2;
         }
     }
