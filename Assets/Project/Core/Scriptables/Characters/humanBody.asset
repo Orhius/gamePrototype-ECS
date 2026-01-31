@@ -34,7 +34,7 @@ MonoBehaviour:
     partType: 3
   leftLeg:
     maxHealth: 12
-    isBleeding: 0
+    isBleeding: 1
     canBeDetached: 0
     partType: 6
   rightLeg:

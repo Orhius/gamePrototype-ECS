@@ -1,13 +1,13 @@
 ﻿using Core.Character.Statuses;
+using Core.Debugg;
 using Leopotam.Ecs;
-using R3;
 
 namespace Core.Character
 {
     internal class HumanBodyStateSystem : IEcsRunSystem
     {
-        private EcsFilter<HumanBodyComponent, HealthChangedEvent> filterHealth;
-        private EcsFilter<HumanBodyComponent, HumanBodyCreatedEvent> filterCreated;
+        private readonly EcsFilter<HumanBodyComponent, HealthChangedEvent> filterHealth;
+        private readonly EcsFilter<HumanBodyComponent, HumanBodyCreatedEvent> filterCreated;
         public void Run()
         {
             foreach (var i in filterHealth)
@@ -15,7 +15,7 @@ namespace Core.Character
                 ref var body = ref filterHealth.Get1(i);
                 ref var entity = ref filterHealth.GetEntity(i);
 
-                CheckHealth(body, entity);
+                CheckHealth(ref body, entity);
                 CheckBleeding(body, entity);
             }
             foreach (var i in filterCreated)
@@ -23,11 +23,11 @@ namespace Core.Character
                 ref var body = ref filterCreated.Get1(i);
                 ref var entity = ref filterCreated.GetEntity(i);
 
-                CheckHealth(body, entity);
+                CheckHealth(ref body, entity);
                 CheckBleeding(body, entity);
             }
         }
-        private void CheckHealth(HumanBodyComponent body, EcsEntity entity)
+        private void CheckHealth(ref HumanBodyComponent body, EcsEntity entity)
         {
             foreach(var part in body.bodyParts)
             {
@@ -40,7 +40,6 @@ namespace Core.Character
                 {
                     part.isFunctional = true;
                 }
-                body.currentHealth = RecalculateHealth(body);
             }
 
             //organs
@@ -56,8 +55,9 @@ namespace Core.Character
                 {
                     organ.isFunctional = true;
                 }
-                body.currentHealth = RecalculateHealth(body);
             }
+            body.currentHealth = RecalculateHealth(ref body);
+
             if (body.currentHealth <= 0)
             {
                 entity.Get<EntityDeathEvent>();
@@ -73,7 +73,7 @@ namespace Core.Character
                 }
             }
         }
-        private int RecalculateHealth(HumanBodyComponent body)
+        private int RecalculateHealth(ref HumanBodyComponent body)
         {
             int health = 0;
             foreach (var part in body.bodyParts)

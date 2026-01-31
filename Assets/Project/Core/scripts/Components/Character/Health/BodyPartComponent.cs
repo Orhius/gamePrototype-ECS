@@ -5,8 +5,8 @@ namespace Core.Character
     [Serializable]
     public class BodyPartComponent
     {
-        public byte maxHealth;
-        [NonSerialized] public byte health;
+        public ushort maxHealth;
+        [NonSerialized] public ushort health;
 
         public bool isBleeding;
         [NonSerialized] public bool isFunctional = true;

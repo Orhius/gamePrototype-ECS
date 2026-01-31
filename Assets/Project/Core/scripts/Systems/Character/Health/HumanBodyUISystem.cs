@@ -1,4 +1,5 @@
-﻿using Leopotam.Ecs;
+﻿using Core.Debugg;
+using Leopotam.Ecs;
 
 namespace Core.Character
 {
@@ -26,7 +27,7 @@ namespace Core.Character
 
         private void UpdateUI(HumanBodyComponent body)
         {
-            foreach(var part in body.bodyParts)
+            foreach (var part in body.bodyParts)
             {
                 ui.healthMenu.SetBodyPartHealth(part.health, part.maxHealth, part.partType);
             }
@@ -34,7 +35,6 @@ namespace Core.Character
             {
                 ui.healthMenu.SetOrganHealth(organ.health, organ.maxHealth, organ.organType);
             }
-            // health
             ui.healthMenu.SetHealth(body.currentHealth);
         }
         private void MaxHealthChanged(HumanBodyComponent body)

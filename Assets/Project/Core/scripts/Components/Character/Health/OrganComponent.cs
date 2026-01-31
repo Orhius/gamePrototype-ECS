@@ -5,8 +5,8 @@ namespace Core.Character
     [Serializable]
     public class OrganComponent
     {
-        public byte maxHealth;
-        [NonSerialized] public byte health;
+        public ushort maxHealth;
+        [NonSerialized] public ushort health;
         [NonSerialized] public bool isFunctional;
         public OrganType organType;
     }

@@ -1,5 +1,4 @@
 ﻿using Leopotam.Ecs;
-using R3;
 
 namespace Core.Character
 {

@@ -70,9 +70,12 @@ namespace Core.Global
 
             systems
             .Add(new HumanBodyInitSystem())
-            .Add(new HumanBodyStateSystem())
+            
             .Add(new HumanBodyBleedingSystem())
             .Add(new BleedingDelaySystem())
+            .Add(new PassiveRegenerationSystem())
+            .Add(new RegenerationDelaySystem())
+            .Add(new HumanBodyStateSystem())
             .Add(new HumanBodyUISystem());
 
             systems

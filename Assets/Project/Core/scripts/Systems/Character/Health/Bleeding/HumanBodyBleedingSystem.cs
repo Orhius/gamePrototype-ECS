@@ -29,21 +29,21 @@ namespace Core.Character
                     if (part.health <= 0)
                     {
                         part.isFunctional = false;
-                        var parts = body.bodyParts.Where(x => x.isFunctional == true).ToList();
+                        var parts = body.bodyParts.Where(x => x.isFunctional == true && x.isBleeding == false).ToList();
                         var organs = body.bodyOrgans.Where(x => x.isFunctional == true).ToList();
                         foreach (var item in parts)
                         {
-                            item.health -= (byte)StaticData.bleedingDamage;
+                            item.health -= (ushort)StaticData.bleedingDamage;
                         }
                         foreach (var item in organs)
                         {
-                            item.health -= (byte)StaticData.bleedingDamage;
+                            item.health -= (ushort)StaticData.bleedingDamage;
                         }
                     }
                     else
                     {
-                        part.health -= (byte)StaticData.bleedingDamage;
-                        ConsoleDebugger.Print($"{part.health} {part.partType}");
+                        part.health -= (ushort)StaticData.bleedingDamage;
+                        //ConsoleDebugger.Print($"{part.health} {part.partType}");
                     }
                 }
             }

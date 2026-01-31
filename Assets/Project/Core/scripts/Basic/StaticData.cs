@@ -20,6 +20,9 @@ namespace Core.Global
         //bleeding
         public readonly static int bleedingDamage = 1;
 
+        //regen
+        public readonly static int regenerationSpeed = 15;
+
         //Saving Data
         public readonly static string saveFolderPath = Path.Combine(Application.persistentDataPath, "Saves");
         public readonly static TimeSpan savingTimeInterval = TimeSpan.FromMinutes(5);
