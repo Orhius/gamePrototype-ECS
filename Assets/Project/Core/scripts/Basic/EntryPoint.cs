@@ -1,3 +1,4 @@
+using Core.AI;
 using Core.Character;
 using Leopotam.Ecs;
 using UnityEngine;
@@ -70,16 +71,22 @@ namespace Core.Global
 
             systems
             .Add(new HumanBodyInitSystem())
-            
-            .Add(new HumanBodyBleedingSystem())
+
+            .Add(new BodyBleedingSystem())
             .Add(new BleedingDelaySystem())
             .Add(new PassiveRegenerationSystem())
             .Add(new RegenerationDelaySystem())
             .Add(new HumanBodyStateSystem())
-            .Add(new HumanBodyUISystem());
+            .Add(new HumanBodyUISystem())
+            .Add(new BodyOverviewUISystem());
 
             systems
                 .Add(new AgilityMovingLevelingSystem());
+
+            systems
+                .Add(new AnimalPathfinderSystem())
+                .Add(new WanderDesireSystem())
+                .Add(new WanderDelaySystem());
         }
 
         private void AddInjections()
@@ -97,7 +104,8 @@ namespace Core.Global
             .OneFrame<SaveRequestEvent>()
             .OneFrame<LoadRequestEvent>()
             .OneFrame<EntityDeathEvent>()
-            .OneFrame<HealthChangedEvent>();
+            .OneFrame<HealthChangedEvent>()
+            .OneFrame<BodyPartChangedEvent>();
         }
     }
 }

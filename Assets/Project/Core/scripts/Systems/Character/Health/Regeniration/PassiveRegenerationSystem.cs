@@ -6,7 +6,7 @@ namespace Core.Character
 {
     internal class PassiveRegenerationSystem : IEcsRunSystem
     {
-        private readonly EcsFilter<HumanBodyComponent>.Exclude<BleedingStatusComponent, RegenerationDelayComponent> filter;
+        private readonly EcsFilter<BodyComponent>.Exclude<BleedingStatusComponent, RegenerationDelayComponent> filter;
         public void Run()
         {
             foreach (var i in filter)
@@ -17,11 +17,11 @@ namespace Core.Character
                 Regeneration(body, entity);
             }
         }
-        private void Regeneration(HumanBodyComponent body, EcsEntity entity)
+        private void Regeneration(BodyComponent body, EcsEntity entity)
         {
             foreach(var part in body.bodyParts)
             {
-                if (part.isFunctional && part.health < part.maxHealth) part.health++;
+                if (part.IsFunctional && part.health < part.maxHealth) part.health++;
             }
             foreach (var organ in body.bodyOrgans)
             {

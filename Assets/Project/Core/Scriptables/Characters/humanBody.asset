@@ -14,34 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
   head:
     maxHealth: 12
-    isBleeding: 0
-    canBeDetached: 0
     partType: 1
+    bodyFlags: 0
+    CanBeDetached: 0
   body:
     maxHealth: 12
-    isBleeding: 0
-    canBeDetached: 0
     partType: 2
+    bodyFlags: 0
+    CanBeDetached: 0
   leftArm:
     maxHealth: 12
-    isBleeding: 1
-    canBeDetached: 0
     partType: 4
+    bodyFlags: 0
+    CanBeDetached: 0
   rightArm:
-    maxHealth: 12
-    isBleeding: 0
-    canBeDetached: 0
+    maxHealth: 2
     partType: 3
+    bodyFlags: 0
+    CanBeDetached: 0
   leftLeg:
     maxHealth: 12
-    isBleeding: 1
-    canBeDetached: 0
     partType: 6
+    bodyFlags: 0
+    CanBeDetached: 0
   rightLeg:
     maxHealth: 12
-    isBleeding: 0
-    canBeDetached: 0
     partType: 5
+    bodyFlags: 0
+    CanBeDetached: 0
   heart:
     maxHealth: 12
     organType: 1

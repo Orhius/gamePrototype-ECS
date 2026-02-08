@@ -26,7 +26,7 @@ namespace Core.Character
                 if (entity.Has<MovableComponent>())
                 {
                     ref var movable = ref entity.Get<MovableComponent>();
-                    movable.moveSpeed = stats.agility.Select(agility => 5f + (agility * 0.2f)).ToReadOnlyReactiveProperty();
+                    movable.moveSpeed = 6;//stats.agility.Select(agility => 5f + (agility * 0.2f));
                 }
             });
         }

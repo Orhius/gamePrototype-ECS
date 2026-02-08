@@ -7,7 +7,7 @@ namespace Core.Character
     [Serializable]
     public struct MovableComponent
     {
-        public ReadOnlyReactiveProperty<float> moveSpeed;
+        public float moveSpeed;
 
         public Rigidbody rigidbody;
     }

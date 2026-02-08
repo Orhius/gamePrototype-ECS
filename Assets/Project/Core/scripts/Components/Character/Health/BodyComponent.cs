@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Core.Character 
 {
     [Serializable]
-    public struct HumanBodyComponent
+    public struct BodyComponent
     {
         public uint id;
         public int maxHealth;

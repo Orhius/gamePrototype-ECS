@@ -6,8 +6,7 @@ namespace Core.Character
 {
     internal class HumanBodyStateSystem : IEcsRunSystem
     {
-        private readonly EcsFilter<HumanBodyComponent, HealthChangedEvent> filterHealth;
-        private readonly EcsFilter<HumanBodyComponent, HumanBodyCreatedEvent> filterCreated;
+        private readonly EcsFilter<BodyComponent, HealthChangedEvent> filterHealth;
         public void Run()
         {
             foreach (var i in filterHealth)
@@ -16,33 +15,30 @@ namespace Core.Character
                 ref var entity = ref filterHealth.GetEntity(i);
 
                 CheckHealth(ref body, entity);
-                CheckBleeding(body, entity);
-            }
-            foreach (var i in filterCreated)
-            {
-                ref var body = ref filterCreated.Get1(i);
-                ref var entity = ref filterCreated.GetEntity(i);
-
-                CheckHealth(ref body, entity);
-                CheckBleeding(body, entity);
+                //CheckBleeding(body, entity);
             }
         }
-        private void CheckHealth(ref HumanBodyComponent body, EcsEntity entity)
+        private void CheckHealth(ref BodyComponent body, EcsEntity entity)
         {
-            foreach(var part in body.bodyParts)
+            foreach (var part in body.bodyParts)
             {
                 if (part.health <= 0)
                 {
-                    part.isFunctional = false;
+                    part.IsFunctional = false;
                     part.health = 0;
+                    part.bodyFlags |= BodyPartFlags.Inoperable;
+                    entity.Get<BodyPartChangedEvent>();
                 }
                 else
                 {
-                    part.isFunctional = true;
+                    if (part.IsFunctional) { continue; }
+                    ConsoleDebugger.Print("HABADA");
+                    part.IsFunctional = true;
+                    part.bodyFlags &= ~BodyPartFlags.Inoperable;
+                    entity.Get<BodyPartChangedEvent>();
                 }
             }
-
-            //organs
+            //organs1
             foreach (var organ in body.bodyOrgans)
             {
                 if (organ.health <= 0)
@@ -57,23 +53,24 @@ namespace Core.Character
                 }
             }
             body.currentHealth = RecalculateHealth(ref body);
-
             if (body.currentHealth <= 0)
             {
                 entity.Get<EntityDeathEvent>();
             }
         }
-        private void CheckBleeding(HumanBodyComponent body, EcsEntity entity)
+        private void CheckBleeding(BodyComponent body, EcsEntity entity)
         {
             foreach (var part in body.bodyParts)
             {
-                if (part.isBleeding)
+
+                if ((part.bodyFlags & BodyPartFlags.Bleeding) != 0)
                 {
                     entity.Get<BleedingStatusComponent>();
+                    
                 }
             }
         }
-        private int RecalculateHealth(ref HumanBodyComponent body)
+        private int RecalculateHealth(ref BodyComponent body)
         {
             int health = 0;
             foreach (var part in body.bodyParts)
@@ -87,7 +84,7 @@ namespace Core.Character
             return health;
         }
 
-        private bool CheckVitalOrgans(HumanBodyComponent body)
+        private bool CheckVitalOrgans(BodyComponent body)
         {
             bool hasHeart = false;
             bool hasOneLung = false;
@@ -102,7 +99,7 @@ namespace Core.Character
 
             return hasHeart && hasOneLung && hasOneKidney;
         }
-        private void CheckLiveState(HumanBodyComponent body, EcsEntity entity)
+        private void CheckLiveState(BodyComponent body, EcsEntity entity)
         {
             if (CheckVitalOrgans(body))
             {

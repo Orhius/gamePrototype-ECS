@@ -1,4 +1,5 @@
-﻿using Leopotam.Ecs;
+﻿using Core.Character.Statuses;
+using Leopotam.Ecs;
 
 namespace Core.Character
 {
@@ -17,7 +18,7 @@ namespace Core.Character
         }
         private void InitBody(EcsEntity entity, HumanBodyDefault bodyInit)
         {
-            ref var body = ref entity.Get<HumanBodyComponent>();
+            ref var body = ref entity.Get<BodyComponent>();
 
             body.bodyParts = new()
             {
@@ -25,54 +26,42 @@ namespace Core.Character
                 {
                     maxHealth = bodyInit.head.maxHealth,
                     health = bodyInit.head.health,
-                    isBleeding = bodyInit.head.isBleeding,
-                    canBeDetached = bodyInit.head.canBeDetached,
-                    isFunctional = bodyInit.head.isFunctional,
+                    bodyFlags = bodyInit.head.bodyFlags,
                     partType = bodyInit.head.partType
                 },
                 new BodyPartComponent
                 {
                     maxHealth = bodyInit.body.maxHealth,
                     health = bodyInit.body.health,
-                    isBleeding = bodyInit.body.isBleeding,
-                    canBeDetached = bodyInit.body.canBeDetached,
-                    isFunctional = bodyInit.body.isFunctional,
+                    bodyFlags = bodyInit.body.bodyFlags,
                     partType = bodyInit.body.partType
                 },
                 new BodyPartComponent
                 {
                     maxHealth = bodyInit.leftArm.maxHealth,
                     health = bodyInit.leftArm.health,
-                    isBleeding = bodyInit.leftArm.isBleeding,
-                    canBeDetached = bodyInit.leftArm.canBeDetached,
-                    isFunctional = bodyInit.leftArm.isFunctional,
+                    bodyFlags = bodyInit.leftArm.bodyFlags,
                     partType = bodyInit.leftArm.partType
                 },
                 new BodyPartComponent
                 {
                     maxHealth = bodyInit.rightArm.maxHealth,
                     health = bodyInit.rightArm.health,
-                    isBleeding = bodyInit.rightArm.isBleeding,
-                    canBeDetached = bodyInit.rightArm.canBeDetached,
-                    isFunctional = bodyInit.rightArm.isFunctional,
+                    bodyFlags = bodyInit.rightArm.bodyFlags,
                     partType = bodyInit.rightArm.partType
                 },
                 new BodyPartComponent
                 {
                     maxHealth = bodyInit.leftLeg.maxHealth,
                     health = bodyInit.leftLeg.health,
-                    isBleeding = bodyInit.leftLeg.isBleeding,
-                    canBeDetached = bodyInit.leftLeg.canBeDetached,
-                    isFunctional = bodyInit.leftLeg.isFunctional,
+                    bodyFlags = bodyInit.leftLeg.bodyFlags,
                     partType = bodyInit.leftLeg.partType
                 },
                 new BodyPartComponent
                 {
                     maxHealth = bodyInit.rightLeg.maxHealth,
                     health = bodyInit.rightLeg.health,
-                    isBleeding = bodyInit.rightLeg.isBleeding,
-                    canBeDetached = bodyInit.rightLeg.canBeDetached,
-                    isFunctional = bodyInit.rightLeg.isFunctional,
+                    bodyFlags = bodyInit.rightLeg.bodyFlags,
                     partType = bodyInit.rightLeg.partType
                 }
             };
@@ -136,6 +125,15 @@ namespace Core.Character
 
                 body.maxHealth += organ.maxHealth;
                 body.currentHealth += organ.health;
+            }
+
+            foreach (var part in body.bodyParts)
+            {
+                if ((part.bodyFlags & BodyPartFlags.Bleeding) != 0)
+                {
+                    entity.Get<BleedingStatusComponent>();
+                    entity.Get<BodyPartChangedEvent>();
+                }
             }
 
             entity.Del<HumanBodyInitComponent>();

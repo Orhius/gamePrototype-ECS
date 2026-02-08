@@ -1,12 +1,11 @@
-﻿using Core.Debugg;
-using Leopotam.Ecs;
+﻿using Leopotam.Ecs;
 
 namespace Core.Character
 {
     internal class HumanBodyUISystem : IEcsRunSystem
     {
-        private readonly EcsFilter<HumanBodyComponent, HealthChangedEvent, PlayerTag> filterHealth;
-        private readonly EcsFilter<HumanBodyComponent, HumanBodyCreatedEvent, PlayerTag> filterCreated;
+        private readonly EcsFilter<BodyComponent, HealthChangedEvent, PlayerTag> filterHealth;
+        private readonly EcsFilter<BodyComponent, HumanBodyCreatedEvent, PlayerTag> filterCreated;
         private readonly ControllerUI ui;
         public void Run()
         {
@@ -25,7 +24,7 @@ namespace Core.Character
             }
         }
 
-        private void UpdateUI(HumanBodyComponent body)
+        private void UpdateUI(BodyComponent body)
         {
             foreach (var part in body.bodyParts)
             {
@@ -37,7 +36,7 @@ namespace Core.Character
             }
             ui.healthMenu.SetHealth(body.currentHealth);
         }
-        private void MaxHealthChanged(HumanBodyComponent body)
+        private void MaxHealthChanged(BodyComponent body)
         {
             ui.healthMenu.SetMaxHealth(body.maxHealth);
         }

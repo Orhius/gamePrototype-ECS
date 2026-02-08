@@ -1,14 +1,13 @@
 ﻿using Core.Character.Statuses;
-using Core.Debugg;
 using Core.Global;
 using Leopotam.Ecs;
 using System.Linq;
 
 namespace Core.Character
 {
-    internal class HumanBodyBleedingSystem : IEcsRunSystem
+    internal class BodyBleedingSystem : IEcsRunSystem
     {
-        private readonly EcsFilter<HumanBodyComponent, BleedingStatusComponent>.Exclude<BleedingDelayComponent> filter;
+        private readonly EcsFilter<BodyComponent, BleedingStatusComponent>.Exclude<BleedingDelayComponent> filter;
         public void Run()
         {
             foreach (var i in filter)
@@ -20,16 +19,22 @@ namespace Core.Character
             }
         }
 
-        public void ContinueBleeding(HumanBodyComponent body, EcsEntity entity)
+        public void ContinueBleeding(BodyComponent body, EcsEntity entity)
         {
             foreach(var part in body.bodyParts)
             {
-                if (part.isBleeding)
+                if ((part.bodyFlags & BodyPartFlags.Bleeding) != 0)
                 {
                     if (part.health <= 0)
                     {
-                        part.isFunctional = false;
-                        var parts = body.bodyParts.Where(x => x.isFunctional == true && x.isBleeding == false).ToList();
+                        if(part.IsFunctional)
+                        {
+                            part.IsFunctional = false;
+                            part.bodyFlags |= BodyPartFlags.Inoperable;
+                            entity.Get<BodyPartChangedEvent>();
+                        }
+
+                        var parts = body.bodyParts.Where(x => x.IsFunctional && (x.bodyFlags & BodyPartFlags.Bleeding) == 0).ToList();
                         var organs = body.bodyOrgans.Where(x => x.isFunctional == true).ToList();
                         foreach (var item in parts)
                         {
@@ -43,7 +48,13 @@ namespace Core.Character
                     else
                     {
                         part.health -= (ushort)StaticData.bleedingDamage;
-                        //ConsoleDebugger.Print($"{part.health} {part.partType}");
+
+                        if (part.health <= 0)
+                        {
+                            part.IsFunctional = false;
+                            part.bodyFlags |= BodyPartFlags.Inoperable;
+                            entity.Get<BodyPartChangedEvent>();
+                        }
                     }
                 }
             }

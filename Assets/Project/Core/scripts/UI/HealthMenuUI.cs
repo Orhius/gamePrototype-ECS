@@ -1,5 +1,10 @@
+using Core;
 using Core.Character;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,6 +44,12 @@ public class HealthMenuUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI stomachText;
     [SerializeField] private TextMeshProUGUI leftKidneyText;
     [SerializeField] private TextMeshProUGUI rightKidneyText;
+
+    [Header("health overview")]
+    [SerializeField] private GameObject content;
+    [SerializeField] private HealthOverviewInfoPanel contentInfoPanelPrefab;
+
+    private List<HealthOverviewInfoPanel> bodyPartsStates = new();
 
     #region bodyParts
     public void SetBodyPartHealth(float health, float maxHealth, BodyPartType type)
@@ -240,12 +251,34 @@ public class HealthMenuUI : MonoBehaviour
     }
     #endregion
 
-    public void SetMaxHealth(float maxHealth)
+    public void SetMaxHealth(int maxHealth)
     {
         maxhealthText.text = $"/{maxHealth}";
     }
-    public void SetHealth(float Health)
+    public void SetHealth(int Health)
     {
         healthText.text = $"{Health}";
     }
+
+    #region overview
+    public void TryCreateInfoPanel(string text, BodyPartType part, BodyPartFlags flag)
+    {
+        if (bodyPartsStates == null) return;
+
+        if (bodyPartsStates.Where(x => x.partType == part && x.partFlags == flag).Count() != 0) return;
+
+        var panel = Instantiate(contentInfoPanelPrefab, content.transform);
+        bodyPartsStates.Add(panel);
+
+        panel.SetText(text);
+        panel.SetPart(part, flag);
+    }
+    public void TryDeleateInfoPanel(BodyPartType part, BodyPartFlags flag)
+    {
+        foreach (var item in bodyPartsStates)
+        {
+            if (item.partType == part && item.partFlags == flag) Destroy(item.gameObject);
+        }
+    }
+    #endregion
 }

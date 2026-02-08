@@ -11,7 +11,7 @@ namespace Core.Global
     {
         private EcsWorld world;
 
-        private EcsFilter<HumanBodyComponent, SaveRequiresComponent> filter;
+        private EcsFilter<BodyComponent, SaveRequiresComponent> filter;
 
         private TimeSpan saveCountdown; 
         public void Init()
