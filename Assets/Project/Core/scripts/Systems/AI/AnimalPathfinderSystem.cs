@@ -18,7 +18,7 @@ namespace Core.AI
 
                 if (pathfinder.destination != Vector3.zero)
                 {
-                    if (Vector3.Distance(tr.transformObject.position, pathfinder.destination) > 0.5f)
+                    if (Vector3.Distance(tr.transformObject.position, pathfinder.destination) > 0.2f)
                     {
                         Vector3 direction = (pathfinder.destination - tr.transformObject.position).normalized;
                         movable.rigidbody.linearVelocity = direction * movable.moveSpeed * 2;

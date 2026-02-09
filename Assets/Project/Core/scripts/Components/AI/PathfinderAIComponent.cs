@@ -6,5 +6,6 @@ namespace Core.AI
     {
         public Vector3 destination;
         public float destinationWeight;
+        public bool performAction;
     }
 }

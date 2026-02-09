@@ -86,7 +86,8 @@ namespace Core.Global
             systems
                 .Add(new AnimalPathfinderSystem())
                 .Add(new WanderDesireSystem())
-                .Add(new WanderDelaySystem());
+                .Add(new WanderDelaySystem())
+                .Add(new HungerDesireSystem());
         }
 
         private void AddInjections()
