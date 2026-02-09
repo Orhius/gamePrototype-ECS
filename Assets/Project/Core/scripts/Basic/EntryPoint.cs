@@ -28,7 +28,7 @@ namespace Core.Global
             world = new EcsWorld();
             systems = new EcsSystems(world);
 
-            systems.ConvertScene();
+            systems.ConvertSceneExtention();
 
             AddInjections();
             AddSystems();
