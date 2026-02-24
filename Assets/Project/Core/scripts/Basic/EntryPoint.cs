@@ -1,4 +1,6 @@
 using Core.AI;
+using Core.AI.Behavior;
+using Core.AI.Desires;
 using Core.Character;
 using Leopotam.Ecs;
 using UnityEngine;
@@ -84,10 +86,14 @@ namespace Core.Global
                 .Add(new AgilityMovingLevelingSystem());
 
             systems
-                .Add(new AnimalPathfinderSystem())
+                .Add(new PathfinderSystem())
+                .Add(new AIVisionSystem())
+                .Add(new AIVisionDelaySystem())
+                .Add(new EscapingDesireSystem())
+                .Add(new EscapingSystem())
+                .Add(new HungerDesireSystem())
                 .Add(new WanderDesireSystem())
-                .Add(new WanderDelaySystem())
-                .Add(new HungerDesireSystem());
+                .Add(new WanderDelaySystem());
         }
 
         private void AddInjections()

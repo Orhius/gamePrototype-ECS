@@ -18,10 +18,11 @@ namespace Core.AI
                 ref var tr = ref filter.Get3(i);
                 ref var entity = ref filter.GetEntity(i);
 
-                if (pathfinder.destinationWeight < wander.weight)
+                if (pathfinder.destinationWeight <= wander.weight)
                 {
                     pathfinder.destination = tr.transformObject.position + new Vector3(Random.Range(-2, 2), 0, Random.Range(-2, 2));
                     entity.Get<WanderDelayComponent>().timer = 2f;
+                    pathfinder.destinationWeight = wander.weight;
                 }
             }
         }
