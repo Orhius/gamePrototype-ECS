@@ -3,7 +3,7 @@
 namespace Core.AI.Behavior
 {
     [Serializable]
-    public struct WanderComponent
+    public struct WanderWeightComponent
     {
         public float weight;
     }

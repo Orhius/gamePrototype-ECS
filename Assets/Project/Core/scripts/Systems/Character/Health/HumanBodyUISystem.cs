@@ -5,7 +5,7 @@ namespace Core.Character
     internal class HumanBodyUISystem : IEcsRunSystem
     {
         private readonly EcsFilter<BodyComponent, HealthChangedEvent, PlayerTag> filterHealth;
-        private readonly EcsFilter<BodyComponent, HumanBodyCreatedEvent, PlayerTag> filterCreated;
+        private readonly EcsFilter<BodyComponent, BodyCreatedEvent, PlayerTag> filterCreated;
         private readonly ControllerUI ui;
         public void Run()
         {
@@ -35,10 +35,6 @@ namespace Core.Character
                 ui.healthMenu.SetOrganHealth(organ.health, organ.maxHealth, organ.organType);
             }
             ui.healthMenu.SetHealth(body.currentHealth);
-        }
-        private void MaxHealthChanged(BodyComponent body)
-        {
-            ui.healthMenu.SetMaxHealth(body.maxHealth);
         }
     }
 }

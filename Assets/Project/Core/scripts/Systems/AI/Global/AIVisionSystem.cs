@@ -1,5 +1,4 @@
-﻿using Core.Debugg;
-using Core.Global;
+﻿using Core.Global;
 using Leopotam.Ecs;
 using UnityEngine;
 using Voody.UniLeo;
@@ -18,8 +17,10 @@ namespace Core.AI.Behavior
                 ref var entity = ref filter.GetEntity(i);
 
                 if (vision.views == null) vision.views = new();
+                if (vision.viewsAlive == null) vision.viewsAlive = new();
 
                 vision.views.Clear();
+                vision.viewsAlive.Clear();
 
                 Collider[] colliders = Physics.OverlapSphere(tr.transformObject.position, 5);
 
@@ -28,6 +29,7 @@ namespace Core.AI.Behavior
                     if (collider.gameObject != tr.transformObject.gameObject && collider.TryGetComponent(out EntityView entityView))
                     {
                         vision.views.Add(entityView);
+                        if(entityView.entity.Has<AITag>() || entityView.entity.Has<PlayerTag>()) vision.viewsAlive.Add(entityView);
                     }
                 }
                 entity.Get<AIVisionDelayComponent>().timer = 0.5f;

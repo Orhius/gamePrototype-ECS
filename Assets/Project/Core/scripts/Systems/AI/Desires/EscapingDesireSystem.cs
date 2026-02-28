@@ -5,38 +5,56 @@ using UnityEngine;
 
 namespace Core.AI.Desires
 {
-    internal class EscapingDesireSystem : IEcsRunSystem
+    internal class EscapingDesireSystem : IEcsRunSystem, IEcsInitSystem
     {
-        private readonly EcsFilter<PathfinderAIComponent, AIVisionComponent, EscapingDesireComponent> filter;
+        private readonly EcsFilter<AIVisionComponent, EscapingDesireComponent, BrainComponent, HerbivoreTag> filterHerbivore;
+        //private readonly EcsFilter<PathfinderAIComponent, AIVisionComponent, EscapingDesireComponent, CarnivoreTag> filterCarnivore;
+        private ActionAIRegistrationService actionServiceAI;
 
+        public void Init()
+        {
+            actionServiceAI.RegisterType(new EscapingTag());
+        }
         public void Run()
         {
-            foreach (var i in filter)
+            foreach (var i in filterHerbivore)
             {
-                ref var pathfinder = ref filter.Get1(i);
-                ref var vision = ref filter.Get2(i);
-                ref var escapingDesire = ref filter.Get3(i);
-                ref var entity = ref filter.GetEntity(i);
+                ref var vision = ref filterHerbivore.Get1(i);
+                ref var escapingDesire = ref filterHerbivore.Get2(i);
+                ref var brain = ref filterHerbivore.Get3(i);
+                ref var entity = ref filterHerbivore.GetEntity(i);
 
-                if (vision.views.Count != 0)
+                Vector3 fear = Vector3.zero;
+                if (vision.viewsAlive.Count != 0)
                 {
-                    foreach (var view in vision.views)
+                    foreach (var view in vision.viewsAlive)
                     {
-                        if (view.entity.Has<PlayerTag>())
+                        if (view.entity.Has<OmnivoreTag>() || view.entity.Has<CarnivoreTag>())
                         {
                             escapingDesire.weight = 1;
-                            pathfinder.destinationWeight = 1;
-                            entity.Get<EscapingEvent>();
-                            return;
+                            if (brain.currentAction.GetType() == typeof(EscapingTag)) 
+                                entity.Get<EscapingTag>().fearPos = view.entity.Get<TransformComponent>().transformObject.position;
+                            break;
                         }
                     }
                 }
                 else
                 {
-                    pathfinder.destinationWeight = 0;
-                    entity.Del<EscapingEvent>();
+                    escapingDesire.weight = 0;
+                    entity.Del<EscapingTag>();
                 }
+                brain.actions.Add(actionServiceAI.GetPair(new EscapingTag(), escapingDesire.weight));
             }
+
+            //foreach (var i in filterCarnivore)
+            //{
+            //    ref var pathfinder = ref filterCarnivore.Get1(i);
+            //    ref var vision = ref filterCarnivore.Get2(i);
+            //    ref var escapingDesire = ref filterCarnivore.Get3(i);
+            //    ref var entity = ref filterCarnivore.GetEntity(i);
+                
+            //    // only if health < half 
+            //}
         }
     }
 }

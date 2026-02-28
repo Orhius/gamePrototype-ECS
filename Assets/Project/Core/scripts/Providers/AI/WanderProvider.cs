@@ -3,5 +3,5 @@ using Voody.UniLeo;
 
 namespace Core.AI
 {
-    public class WanderProvider : MonoProvider<WanderComponent> { }
+    public class WanderProvider : MonoProvider<WanderWeightComponent> { }
 }

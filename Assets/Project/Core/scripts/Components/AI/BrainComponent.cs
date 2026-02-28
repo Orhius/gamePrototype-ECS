@@ -1,21 +1,18 @@
-﻿namespace Core.AI
+﻿using System;
+using System.Collections.Generic;
+
+namespace Core.AI
 {
+    [Serializable]
     public struct BrainComponent
     {
-        public BrainArchetype archetype;
-        public BrainState state;
-        public float thinkCooldown;
-        public float thinkInterval;
+        public List<ActionScorePair> actions;
+        public IActionAIData currentAction;
     }
 
-    public enum BrainArchetype
+    public struct ActionScorePair
     {
-        Animal
-    }
-    public enum BrainState
-    {
-        Idle,
-        Thinking,
-        Acting
+        public int id;
+        public float score; 
     }
 }

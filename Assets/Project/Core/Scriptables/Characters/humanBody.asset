@@ -12,51 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2e0fff6166f4d14ab6981738c82c8a4, type: 3}
   m_Name: humanBody
   m_EditorClassIdentifier: Assembly-CSharp::HumanBodyDefault
-  head:
-    maxHealth: 12
+  bodypart:
+  - maxHealth: 12
     partType: 1
     bodyFlags: 0
-    CanBeDetached: 0
-  body:
-    maxHealth: 12
-    partType: 2
-    bodyFlags: 0
-    CanBeDetached: 0
-  leftArm:
-    maxHealth: 12
-    partType: 4
-    bodyFlags: 0
-    CanBeDetached: 0
-  rightArm:
-    maxHealth: 2
-    partType: 3
-    bodyFlags: 0
-    CanBeDetached: 0
-  leftLeg:
-    maxHealth: 12
-    partType: 6
-    bodyFlags: 0
-    CanBeDetached: 0
-  rightLeg:
-    maxHealth: 12
-    partType: 5
-    bodyFlags: 0
-    CanBeDetached: 0
-  heart:
-    maxHealth: 12
-    organType: 1
-  leftLung:
-    maxHealth: 12
-    organType: 4
-  rightLung:
-    maxHealth: 12
-    organType: 3
-  stomach:
-    maxHealth: 12
-    organType: 2
-  leftKidney:
-    maxHealth: 12
-    organType: 6
-  rightKidney:
-    maxHealth: 12
-    organType: 5
+    CanBeDetached: 1
+  organ: []

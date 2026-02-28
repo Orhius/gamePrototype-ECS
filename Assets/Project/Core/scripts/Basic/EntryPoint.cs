@@ -15,15 +15,15 @@ namespace Core.Global
 
         // injections
         [SerializeField] private ControllerUI ui;
-
         private InputActions input;
+        private ActionAIRegistrationService actionServiceAI;
 
         #region Basic
-
         void Awake()
         {
             input = new();
             input.Enable();
+            actionServiceAI = new();
         }
         private void Start()
         {
@@ -86,13 +86,19 @@ namespace Core.Global
                 .Add(new AgilityMovingLevelingSystem());
 
             systems
+                .Add(new AIBrainInitSystem())
                 .Add(new PathfinderSystem())
                 .Add(new AIVisionSystem())
                 .Add(new AIVisionDelaySystem())
+
                 .Add(new EscapingDesireSystem())
-                .Add(new EscapingSystem())
                 .Add(new HungerDesireSystem())
-                .Add(new WanderDesireSystem())
+                .Add(new WanderingDesireSystem())
+
+
+                .Add(new AIActionReleaseSystem())
+                .Add(new EscapingSystem())
+                .Add(new WanderingSystem())
                 .Add(new WanderDelaySystem());
         }
 
@@ -100,19 +106,21 @@ namespace Core.Global
         {
             systems
             .Inject(input)
-            .Inject(ui);
+            .Inject(ui)
+            .Inject(actionServiceAI);
         }
 
         private void AddOneFrames()
         {
             systems
             .OneFrame<InventoryEvent>()
-            .OneFrame<HumanBodyCreatedEvent>()
+            .OneFrame<BodyCreatedEvent>()
             .OneFrame<SaveRequestEvent>()
             .OneFrame<LoadRequestEvent>()
             .OneFrame<EntityDeathEvent>()
             .OneFrame<HealthChangedEvent>()
-            .OneFrame<BodyPartChangedEvent>();
+            .OneFrame<BodyPartChangedEvent>()
+            .OneFrame<BrainInitEvent>();
         }
     }
 }
