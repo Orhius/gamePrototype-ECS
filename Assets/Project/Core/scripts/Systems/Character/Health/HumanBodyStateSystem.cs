@@ -1,8 +1,7 @@
 ﻿using Core.Character.Statuses;
-using Core.Debugg;
 using Leopotam.Ecs;
 
-namespace Core.Character
+namespace Core.Character.Health
 {
     internal class HumanBodyStateSystem : IEcsRunSystem
     {
@@ -32,7 +31,6 @@ namespace Core.Character
                 else
                 {
                     if (part.IsFunctional) { continue; }
-                    ConsoleDebugger.Print("HABADA");
                     part.IsFunctional = true;
                     part.bodyFlags &= ~BodyPartFlags.Inoperable;
                     entity.Get<BodyPartChangedEvent>();

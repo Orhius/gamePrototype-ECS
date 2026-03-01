@@ -1,9 +1,8 @@
-﻿using Core.AI.Behavior;
-using Core.Global;
+﻿using Core.Global;
 using Leopotam.Ecs;
 using UnityEngine;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     internal class WanderingSystem : IEcsRunSystem
     {

@@ -1,7 +1,6 @@
-﻿using Core.AI.Behavior;
-using Voody.UniLeo;
+﻿using Voody.UniLeo;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     public class WanderProvider : MonoProvider<WanderWeightComponent> { }
 }

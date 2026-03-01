@@ -2,8 +2,10 @@
 using Leopotam.Ecs;
 using UnityEngine;
 using Voody.UniLeo;
+using Core.Character;
+using Core.AI.Behavior;
 
-namespace Core.AI.Behavior
+namespace Core.AI
 {
     internal class AIVisionSystem : IEcsRunSystem
     {

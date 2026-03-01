@@ -22,14 +22,11 @@ namespace Core.AI
                     {
                         Vector3 direction = (pathfinder.destination - tr.transformObject.position).normalized;
                         movable.rigidbody.linearVelocity = direction * movable.moveSpeed * 2;
-                        pathfinder.performAction = true;
                     }
                     else
                     {
                         movable.rigidbody.linearVelocity = Vector3.zero;
                         pathfinder.destination = Vector3.zero;
-                        pathfinder.performAction = false;
-                        //pathfinder.destinationWeight = 0;
                     }
                 }
             }

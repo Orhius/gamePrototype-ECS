@@ -1,9 +1,8 @@
-﻿using Core.Global;
+﻿using Core.AI.Behavior;
 using Leopotam.Ecs;
 using UnityEngine;
-using Voody.UniLeo;
 
-namespace Core.AI.Behavior
+namespace Core.AI
 {
     internal class AIVisionDelaySystem : IEcsRunSystem
     {

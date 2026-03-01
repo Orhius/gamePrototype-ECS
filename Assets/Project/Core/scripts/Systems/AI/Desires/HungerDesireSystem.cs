@@ -1,7 +1,7 @@
-﻿using Core.AI.Needs;
+﻿using Core.Character;
 using Leopotam.Ecs;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     internal class HungerDesireSystem : IEcsRunSystem
     {

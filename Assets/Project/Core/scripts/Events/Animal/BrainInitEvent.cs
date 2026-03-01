@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Core.AI
+﻿namespace Core.AI
 {
     public struct BrainInitEvent { }
 }

@@ -1,4 +1,5 @@
-﻿using Leopotam.Ecs;
+﻿using Core.Character.Health;
+using Leopotam.Ecs;
 
 namespace Core.Character
 {

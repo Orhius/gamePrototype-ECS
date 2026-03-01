@@ -1,22 +1,24 @@
-using Core.Character;
 using Leopotam.Ecs;
 
-public class InventoryOpenerSystem : IEcsRunSystem
+namespace Core.Character
 {
-    private readonly EcsFilter<PlayerTag> playerFilter = null;
-
-    private InputActions input = null;
-    private ControllerUI ui = null;
-    public void Run()
+    public class InventoryOpenerSystem : IEcsRunSystem
     {
-        if (input.Player.Inventory.triggered)
-        {
-            foreach (var i in playerFilter)
-            {
-                ref var entity = ref playerFilter.GetEntity(i);
-                entity.Get<InventoryEvent>();
+        private readonly EcsFilter<PlayerTag> playerFilter = null;
 
-                ui.CharacterMenuChangeState();
+        private InputActions input = null;
+        private ControllerUI ui = null;
+        public void Run()
+        {
+            if (input.Player.Inventory.triggered)
+            {
+                foreach (var i in playerFilter)
+                {
+                    ref var entity = ref playerFilter.GetEntity(i);
+                    entity.Get<InventoryEvent>();
+
+                    ui.CharacterMenuChangeState();
+                }
             }
         }
     }

@@ -1,6 +1,6 @@
 ﻿using Voody.UniLeo;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     public class OmnivoreTagProvider : MonoProvider<OmnivoreTag> { }
 }

@@ -3,7 +3,7 @@ using Core.Global;
 using Leopotam.Ecs;
 using System.Linq;
 
-namespace Core.Character
+namespace Core.Character.Health
 {
     internal class BodyBleedingSystem : IEcsRunSystem
     {

@@ -1,7 +1,6 @@
-﻿using Core.AI.Needs;
-using Voody.UniLeo;
+﻿using Voody.UniLeo;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     public class HungerWeightProvider : MonoProvider<HungerWeightComponent> { }
 }

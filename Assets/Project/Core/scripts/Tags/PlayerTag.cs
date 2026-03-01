@@ -1,1 +1,4 @@
-public struct PlayerTag {}
+namespace Core.Character
+{
+    public struct PlayerTag { }
+}

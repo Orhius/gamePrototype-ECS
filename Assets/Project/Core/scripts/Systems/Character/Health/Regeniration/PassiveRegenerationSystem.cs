@@ -2,7 +2,7 @@
 using Core.Global;
 using Leopotam.Ecs;
 
-namespace Core.Character
+namespace Core.Character.Health
 {
     internal class PassiveRegenerationSystem : IEcsRunSystem
     {

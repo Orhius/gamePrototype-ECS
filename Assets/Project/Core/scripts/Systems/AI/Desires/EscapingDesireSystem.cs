@@ -1,9 +1,9 @@
-﻿using Core.AI.Behavior;
-using Core.Global;
+﻿using Core.Global;
+using Core.Services;
 using Leopotam.Ecs;
 using UnityEngine;
 
-namespace Core.AI.Desires
+namespace Core.AI.Behavior
 {
     internal class EscapingDesireSystem : IEcsRunSystem, IEcsInitSystem
     {

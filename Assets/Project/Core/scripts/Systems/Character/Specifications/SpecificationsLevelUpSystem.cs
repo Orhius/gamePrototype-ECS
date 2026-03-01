@@ -3,7 +3,6 @@ using Leopotam.Ecs;
 using R3;
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Core.Character
 {

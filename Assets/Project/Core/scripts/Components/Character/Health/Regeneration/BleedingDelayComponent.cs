@@ -1,4 +1,4 @@
-﻿namespace Core.Character
+﻿namespace Core.Character.Health
 {
     public struct RegenerationDelayComponent
     {

@@ -1,7 +1,7 @@
 ﻿using Leopotam.Ecs;
 using UnityEngine;
 
-namespace Core.Character
+namespace Core.Character.Health
 {
     internal class BleedingDelaySystem : IEcsRunSystem
     {

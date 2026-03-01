@@ -1,4 +1,4 @@
-﻿namespace Core.AI.Needs
+﻿namespace Core.AI.Behavior
 {
     public struct HungerWeightComponent
     {

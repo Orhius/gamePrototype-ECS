@@ -1,6 +1,7 @@
-﻿using Voody.UniLeo;
+﻿using Core.Character;
+using Voody.UniLeo;
 
-namespace Core.Providers
+namespace Core.Behavior
 {
     public class HungerProvider : MonoProvider<HungerComponent> { }
 }

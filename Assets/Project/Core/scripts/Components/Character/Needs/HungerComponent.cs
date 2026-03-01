@@ -1,9 +1,12 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public struct HungerComponent
+namespace Core.Character
 {
-    [Range(0, 100)] public byte value;
-    public byte hungerRate;
+    [Serializable]
+    public struct HungerComponent
+    {
+        [Range(0, 100)] public byte value;
+        public byte hungerRate;
+    }
 }

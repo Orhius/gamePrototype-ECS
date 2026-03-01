@@ -1,7 +1,8 @@
 using Core.AI;
 using Core.AI.Behavior;
-using Core.AI.Desires;
 using Core.Character;
+using Core.Character.Health;
+using Core.Services;
 using Leopotam.Ecs;
 using UnityEngine;
 using Voody.UniLeo;

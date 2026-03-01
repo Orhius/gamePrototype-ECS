@@ -1,13 +1,14 @@
-using Core.Global;
 using VContainer;
 using VContainer.Unity;
-
-public class GameScope : LifetimeScope
+namespace Core.Global.DI
 {
-    protected override void Configure(IContainerBuilder builder)
+    public class GameScope : LifetimeScope
     {
-        builder.RegisterEntryPoint<EntryPoint>();
-        builder.Register<InputActions>(Lifetime.Singleton).AsSelf().WithParameter(() => new InputActions());
-        //builder.Register<ActionAIRegistrationService>(Lifetime.Singleton);
+        protected override void Configure(IContainerBuilder builder)
+        {
+            builder.RegisterEntryPoint<EntryPoint>();
+            builder.Register<InputActions>(Lifetime.Singleton).AsSelf().WithParameter(() => new InputActions());
+            //builder.Register<ActionAIRegistrationService>(Lifetime.Singleton);
+        }
     }
 }

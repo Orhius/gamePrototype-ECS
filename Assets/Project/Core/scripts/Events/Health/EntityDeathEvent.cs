@@ -1,4 +1,4 @@
-﻿namespace Core
+﻿namespace Core.Character.Health
 {
     public struct EntityDeathEvent { }
 }

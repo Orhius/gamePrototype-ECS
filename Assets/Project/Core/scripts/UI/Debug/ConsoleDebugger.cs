@@ -1,5 +1,6 @@
 using UnityEngine;
-namespace Core.Debugg
+
+namespace Core.Debugging
 {
     public static class ConsoleDebugger
     {

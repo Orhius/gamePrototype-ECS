@@ -1,7 +1,8 @@
 ﻿using Core.AI.Behavior;
+using Core.Services;
 using Leopotam.Ecs;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     internal class WanderingDesireSystem : IEcsRunSystem, IEcsInitSystem
     {

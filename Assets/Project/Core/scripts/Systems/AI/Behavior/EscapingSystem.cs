@@ -1,6 +1,5 @@
 ﻿using Core.Global;
 using Leopotam.Ecs;
-using UnityEngine;
 
 namespace Core.AI.Behavior
 {

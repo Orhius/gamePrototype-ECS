@@ -1,9 +1,7 @@
-﻿using Core.AI.Behavior;
-using Core.Character;
-using Leopotam.Ecs;
+﻿using Leopotam.Ecs;
 using UnityEngine;
 
-namespace Core.AI
+namespace Core.AI.Behavior
 {
     internal class WanderDelaySystem : IEcsRunSystem
     {

@@ -3,7 +3,7 @@ using Leopotam.Ecs;
 using System;
 using System.IO;
 using UnityEngine;
-using Core.Debugg;
+using Core.Debugging;
 
 namespace Core.Global
 {

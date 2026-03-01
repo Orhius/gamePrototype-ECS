@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Core.Services;
+using UnityEngine;
 
 namespace Core.AI
 {
