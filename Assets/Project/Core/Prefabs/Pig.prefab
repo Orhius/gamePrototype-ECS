@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 1204780943357522673}
   - component: {fileID: 2980033411283471686}
   - component: {fileID: 1395763776394128610}
+  - component: {fileID: 3934948516918739314}
   m_Layer: 6
   m_Name: Pig
   m_TagString: Untagged
@@ -40,7 +41,7 @@ Transform:
   m_GameObject: {fileID: 1162760515046122250}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.58, y: 0.64, z: 0.3}
+  m_LocalPosition: {x: 3.58, y: 1, z: 0.3}
   m_LocalScale: {x: 1.5, y: 0.4801068, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -101,6 +102,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!136 &342963718446933978
 CapsuleCollider:
@@ -290,10 +292,22 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1162760515046122250}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db7f737424592a541ad30d198f9c2fdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.AI.EscapingDesireProvider
   value:
     weight: 0
+--- !u!114 &3934948516918739314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162760515046122250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3007d09a9d6c2345977c2a64b0123f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Core.AI.BrainInitProvider

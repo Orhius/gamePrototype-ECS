@@ -25,6 +25,7 @@ namespace Core.AI.Behavior
                 ref var entity = ref filterHerbivore.GetEntity(i);
 
                 Vector3 fear = Vector3.zero;
+                escapingDesire.weight = 0;
                 if (vision.viewsAlive.Count != 0)
                 {
                     foreach (var view in vision.viewsAlive)
@@ -41,8 +42,11 @@ namespace Core.AI.Behavior
                 else
                 {
                     escapingDesire.weight = 0;
-                    entity.Del<EscapingTag>();
+                    
                 }
+
+                if(escapingDesire.weight == 0) entity.Del<EscapingTag>();
+
                 brain.actions.Add(actionServiceAI.GetPair(new EscapingTag(), escapingDesire.weight));
             }
 

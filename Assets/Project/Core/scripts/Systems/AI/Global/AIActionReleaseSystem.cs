@@ -1,5 +1,4 @@
-﻿using Core.Debugging;
-using Core.Services;
+﻿using Core.Services;
 using Leopotam.Ecs;
 
 namespace Core.AI
@@ -25,9 +24,7 @@ namespace Core.AI
                     {
                         action = currentAction;
                     }
-                    ConsoleDebugger.Print(action.score);
                 }
-                ConsoleDebugger.Print("/////////////////");
                 brain.currentAction = actionServiceAI.TryGetType(action.id);
 
                 brain.actions.Clear();

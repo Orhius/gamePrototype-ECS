@@ -16,7 +16,7 @@ namespace Core.AI.Behavior
                 ref var escaping = ref filter.Get3(i);
                 ref var entity = ref filter.GetEntity(i);
 
-                pathfinder.destination = (entity.Get<TransformComponent>().transformObject.position - escaping.fearPos) * 100;
+                pathfinder.destination = (entity.Get<TransformComponent>().transformObject.position - escaping.fearPos) * 3;
             }
         }
     }

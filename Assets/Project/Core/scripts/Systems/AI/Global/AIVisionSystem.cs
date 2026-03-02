@@ -31,7 +31,7 @@ namespace Core.AI
                     if (collider.gameObject != tr.transformObject.gameObject && collider.TryGetComponent(out EntityView entityView))
                     {
                         vision.views.Add(entityView);
-                        if(entityView.entity.Has<AITag>() || entityView.entity.Has<PlayerTag>()) vision.viewsAlive.Add(entityView);
+                        if (entityView.entity.Has<AITag>() || entityView.entity.Has<PlayerTag>()) vision.viewsAlive.Add(entityView);
                     }
                 }
                 entity.Get<AIVisionDelayComponent>().timer = 0.5f;
